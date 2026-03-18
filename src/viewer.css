@@ -1,0 +1,104 @@
+/* ── Viewer Wrapper ── */
+.viewer-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Background gradient ── */
+.viewer-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, #0d1b2a 0%, #050b14 60%, #000 100%);
+  z-index: 0;
+}
+
+/* ── Ambient glow orbs ── */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glow-orb--blue {
+  width: 520px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(30, 100, 255, 0.25) 0%, transparent 70%);
+  top: 15%;
+  left: 20%;
+  animation: orbPulse 5s ease-in-out infinite alternate;
+}
+
+.glow-orb--purple {
+  width: 400px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(120, 40, 240, 0.18) 0%, transparent 70%);
+  top: 25%;
+  right: 18%;
+  animation: orbPulse 6s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes orbPulse {
+  from { opacity: 0.6; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.12); }
+}
+
+/* ── Car image wrapper ── */
+.car-img-wrap {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  transition: transform 0.05s linear;
+  width: 75%;
+  max-width: 860px;
+}
+
+/* ── Main car image ── */
+.car-img {
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 80px rgba(30, 80, 255, 0.45))
+          drop-shadow(0 10px 30px rgba(0, 0, 0, 0.9));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ── Mirror reflection ── */
+.car-img--reflect {
+  margin-top: -18%;
+  transform: scaleY(-1);
+  opacity: 0.18;
+  mask-image: linear-gradient(to bottom, rgba(255,255,255,0.7) 0%, transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(255,255,255,0.7) 0%, transparent 70%);
+  filter: blur(3px) drop-shadow(0 0 0 transparent);
+}
+
+/* ── Ground line / shimmer ── */
+.viewer-ground {
+  position: absolute;
+  bottom: 28%;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(80, 140, 255, 0.35), rgba(160, 80, 255, 0.3), transparent);
+  z-index: 4;
+  filter: blur(1px);
+}
+
+/* ── Cinematic vignette ── */
+.viewer-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.65) 100%);
+  pointer-events: none;
+  z-index: 6;
+}
